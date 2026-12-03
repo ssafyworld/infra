@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+
+data/
+volumes/
+*.log
+
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
