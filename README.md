@@ -9,8 +9,10 @@ cp .env.example .env
 docker compose up -d --wait
 ```
 
-- PostgreSQL은 `127.0.0.1`에서만 접속할 수 있다.
+- PostgreSQL과 Redis는 `127.0.0.1`에서만 접속할 수 있다.
 - 5432 포트가 이미 쓰이고 있으면 `.env`의 `POSTGRES_PORT`를 바꾼다.
+- 6379 포트가 이미 쓰이고 있으면 `.env`의 `REDIS_PORT`를 바꾸고, `realtime/.env`의 `REDIS_URL`도 같은 포트로 맞춘다.
+- Redis는 realtime 서버의 확장용(Colyseus presence, 방 목록 캐시)이다. 디스크에 저장하지 않는다. Redis를 재시작하면 realtime 서버도 재시작한다.
 
 ## DB 계정·이름 변경
 
